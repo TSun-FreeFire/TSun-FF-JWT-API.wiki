@@ -1,4 +1,4 @@
-# TSun FF JWT API — Wiki
+# Free Fire JWT Token Fetcher — TSun FF JWT API Wiki (OB56)
 
 A lightweight **Flask API** that emulates the Free Fire / Garena guest-login handshake to return a valid account **JWT token** in real time. Current game build: **OB56** (client `1.135.4`).
 
@@ -32,6 +32,7 @@ It is built around **Protobuf** message encoding, **AES-CBC** request encryption
 | **[How It Works](How-It-Works)** | The full login handshake, step by step |
 | **[Deployment](Deployment)** | Docker, Docker Compose, VPS + Nginx, Vercel |
 | **[Troubleshooting & FAQ](Troubleshooting)** | Common errors and fixes |
+| **[Free Fire JWT FAQ](Free-Fire-JWT-FAQ)** | Fetch JWT, access token to JWT, MajorLogin explained |
 
 ---
 

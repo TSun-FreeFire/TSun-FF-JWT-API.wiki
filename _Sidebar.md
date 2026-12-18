@@ -8,6 +8,7 @@
 - [🧠 How It Works](How-It-Works)
 - [📦 Deployment](Deployment)
 - [🛠️ Troubleshooting & FAQ](Troubleshooting)
+- [❓ Free Fire JWT FAQ](Free-Fire-JWT-FAQ)
 
 ---
 [Repository ↗](https://github.com/TSun-FreeFire/TSun-FF-JWT-API)
