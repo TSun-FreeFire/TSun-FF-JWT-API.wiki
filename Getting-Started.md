@@ -31,13 +31,14 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-The pinned dependencies are:
+The dependencies are:
 
 | Package | Purpose |
 |---------|---------|
 | `flask` | Web framework |
-| `httpx` | Async HTTP client |
-| `protobuf==6.33.5` | Protocol Buffers runtime |
+| `requests` | Upstream HTTP client (TLS verification on) |
+| `protobuf>=6.30,<7` | Protocol Buffers runtime |
+| `pytest` | Test suite (`tests/`) |
 | `pycryptodome` | AES encryption |
 | `gunicorn` + `gevent` | Production WSGI server |
 | `python-dotenv` | Loads `.env` |
@@ -53,16 +54,16 @@ cp .env.example .env
 
 ```dotenv
 # Master API Key (never expires, used by the frontend by default)
-VALID_API_KEY=Your_Api_Key
+VALID_API_KEY=YOUR_API_KEY
 
 # Admin Key (used to generate / revoke temporary API keys)
-ADMIN_KEY=Your_admin_Key
+ADMIN_KEY=YOUR_ADMIN_KEY
 
 # Neon PostgreSQL connection string
-DATABASE_URL=your_neon_database_connection_string
+DATABASE_URL=postgresql://user:password@host/dbname?sslmode=require
 ```
 
-See **[Configuration](Configuration)** for the full list, including the optional remote `config.json`.
+See **[Configuration](Configuration)** for the full list of optional variables.
 
 ## 5. Run the development server
 
@@ -70,20 +71,20 @@ See **[Configuration](Configuration)** for the full list, including the optional
 python app.py
 ```
 
-The app starts on **http://127.0.0.1:5000** with Flask's debug server. On startup it will:
+The app starts on **http://127.0.0.1:5000**. On startup it will:
 
-1. Download the runtime `config.json` (release version + login URL).
-2. Validate that `VALID_API_KEY`, `ADMIN_KEY` and `DATABASE_URL` are set.
-3. Connect to PostgreSQL and create the `api_keys` table if it doesn't exist.
+1. Validate that `VALID_API_KEY`, `ADMIN_KEY` and `DATABASE_URL` are set.
+2. Connect to PostgreSQL and create the `api_keys` table if it doesn't exist.
+3. If `CONFIG_URL` is set, load the optional remote config overrides.
 
-If any required variable or the database connection is missing, the process **exits immediately** with a `CRITICAL ERROR` message.
+The game release version (**OB56**) and login server are discovered live per request, so there is nothing version-specific to configure. If a required variable or the database connection is missing, startup fails immediately.
 
 ## 6. Make your first request
 
 ```bash
-curl "http://127.0.0.1:5000/v1/auth/Your_Api_Key?uid=12345678&password=YOURGUESTPASSWORD"
+curl "http://127.0.0.1:5000/v1/auth/YOUR_API_KEY?uid=12345678&password=YOUR_GUEST_PASSWORD"
 ```
 
-Open **http://127.0.0.1:5000/** in a browser to use the built‑in dashboard ("TSun Jwt Maker").
+Open **http://127.0.0.1:5000/** in a browser to use the built-in dashboard.
 
 > For production, **do not** use `python app.py` (debug server). Use Gunicorn / Docker instead — see **[Deployment](Deployment)**.

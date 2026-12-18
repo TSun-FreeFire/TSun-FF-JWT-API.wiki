@@ -58,13 +58,13 @@ Creates a new API key with a fixed lifespan.
 
 ```bash
 curl -X POST "http://127.0.0.1:5000/v1/admin/create-key?duration=7" \
-     -H "X-Admin-Key: Your_admin_Key"
+     -H "X-Admin-Key: YOUR_ADMIN_KEY"
 ```
 
 ```bash
 # JSON body variant
 curl -X POST "http://127.0.0.1:5000/v1/admin/create-key" \
-     -H "X-Admin-Key: Your_admin_Key" \
+     -H "X-Admin-Key: YOUR_ADMIN_KEY" \
      -H "Content-Type: application/json" \
      -d '{"duration": 30}'
 ```
@@ -97,7 +97,7 @@ Returns all keys, newest first.
 
 ```bash
 curl -X POST "http://127.0.0.1:5000/v1/admin/list-keys" \
-     -H "X-Admin-Key: Your_admin_Key"
+     -H "X-Admin-Key: YOUR_ADMIN_KEY"
 ```
 
 ### Success — `200 OK`
@@ -129,13 +129,13 @@ Marks a key as `revoked` (does not delete the row). Revoked keys are rejected by
 
 ```bash
 curl -X POST "http://127.0.0.1:5000/v1/admin/revoke-key?key=saeed_3f9a1c4b7e2d8a6f0b1c2d3e" \
-     -H "X-Admin-Key: Your_admin_Key"
+     -H "X-Admin-Key: YOUR_ADMIN_KEY"
 ```
 
 ### Success — `200 OK`
 
 ```json
-{ "status": "success", "message": "Key saeed_3f9a1c4b7e2d8a6f0b1c2d3e has been revoked." }
+{ "status": "success", "message": "Key has been revoked." }
 ```
 
 ### Errors

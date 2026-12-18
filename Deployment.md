@@ -95,9 +95,9 @@ Point your domain's DNS **A record** at the VPS before running, so Certbot can v
 }
 ```
 
-Set `VALID_API_KEY`, `ADMIN_KEY` and `DATABASE_URL` (and optionally `CONFIG_URL`) as **Environment Variables** in the Vercel project settings, then deploy.
+Set `VALID_API_KEY`, `ADMIN_KEY` and `DATABASE_URL` as **Environment Variables** in the Vercel project settings, then deploy. No version/login-host config is needed — discovery is automatic (OB56).
 
-> ⚠️ Vercel's Python runtime is serverless. Each cold start re‑runs the startup config fetch and DB connection. A managed Postgres (Neon) with connection pooling is recommended.
+> ⚠️ Vercel's Python runtime is serverless. Each cold start re-runs startup (env validation + DB connection). A managed Postgres (Neon) with connection pooling is recommended.
 
 ---
 
